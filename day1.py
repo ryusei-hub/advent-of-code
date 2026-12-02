@@ -26,4 +26,5 @@ def day1(ids):
 
     return result
 
-print(day1(convert_to_list(sys.argv[1])))
+if __name__ == "__main__":
+    print(day1(convert_to_list(sys.argv[1])))

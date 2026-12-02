@@ -1,5 +1,7 @@
 import sys
 
+from day2Distance import distance
+
 dictionary = { #O(1) space
     'r': 0,
     'o': 1,
@@ -15,15 +17,9 @@ def day2(program):
     
     for char in program: #O(n) time
         target = dictionary[char] #O(1) lookup
-        tempResult = (target - currentPos) % 6
-        if tempResult < 0:
-            tempResult *= -1
-            result += (6-tempResult) % 6
-        elif tempResult == 0:
-            result += 6
-        else:
-            result += tempResult
+        result += distance(target, currentPos)
         currentPos = target
     return result
 
-print(day2(sys.argv[1]))
+if __name__ == "__main__":
+    print(day2(sys.argv[1]))
