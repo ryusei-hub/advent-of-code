@@ -1,6 +1,6 @@
 import sys
 
-dictionary = {
+dictionary = { #O(1) space
     'r': 0,
     'o': 1,
     'y': 2,
@@ -13,8 +13,8 @@ def day2(program):
     result = 0
     currentPos = 0
     
-    for char in program:
-        target = dictionary[char]
+    for char in program: #O(n) time
+        target = dictionary[char] #O(1) lookup
         tempResult = (target - currentPos) % 6
         if tempResult < 0:
             tempResult *= -1
@@ -25,5 +25,5 @@ def day2(program):
             result += tempResult
         currentPos = target
     return result
-    
+
 print(day2(sys.argv[1]))
